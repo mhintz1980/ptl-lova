@@ -13,9 +13,10 @@ import { AddPoModal } from './components/toolbar/AddPoModal'
 import { PumpDetailModal } from './components/ui/PumpDetailModal'
 import { SettingsModal } from './components/ui/SettingsModal'
 import { ShortcutsHelpModal } from './components/ui/ShortcutsHelpModal'
-import { OmniHubHome } from './components/omni-hub/OmniHubHome'
+import { Dashboard } from './pages/Dashboard'
 import { Kanban } from './pages/Kanban'
 import { OrdersPage } from './pages/OrdersPage'
+import { SchedulingView } from './components/scheduling/SchedulingView'
 import { Toaster } from 'sonner'
 import { Pump } from './types'
 import { AppShell } from './components/layout/AppShell'
@@ -171,7 +172,15 @@ function MainApp() {
             </div>
           ) : (
             <Routes>
-              <Route path="/" element={<OmniHubHome pumps={filteredPumps} />} />
+              <Route
+                path="/"
+                element={
+                  <Dashboard
+                    pumps={filteredPumps}
+                    onSelectPump={setSelectedPump}
+                  />
+                }
+              />
               <Route path="dashboard" element={<Navigate to="/" replace />} />
               <Route
                 path="kanban"
@@ -182,10 +191,10 @@ function MainApp() {
                   />
                 }
               />
-              {/* <Route
+              <Route
                 path="scheduling"
                 element={<SchedulingView pumps={filteredPumps} />}
-              /> */}
+              />
               <Route path="orders" element={<OrdersPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

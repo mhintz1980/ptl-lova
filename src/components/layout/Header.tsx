@@ -71,12 +71,12 @@ export function Header({
         <div className="hidden md:flex flex-1 items-center justify-start pl-6 border-l border-border/50 ml-2">
           <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
             {currentView === 'dashboard'
-              ? 'Omni-Hub'
+              ? 'Dashboard'
               : currentView === 'kanban'
                 ? 'Kanban Board'
                 : currentView === 'orders'
                   ? 'Orders'
-                  : 'System'}
+                  : 'Scheduling'}
           </h1>
         </div>
 
